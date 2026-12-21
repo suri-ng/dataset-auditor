@@ -66,14 +66,19 @@ The confirmed mapping must include every column. `report["checks"]` groups type,
 
 ## Benchmarks
 
-The bundled benchmarks compare dirty and clean flight or beer data with fixed type labels for those sample datasets:
+The bundled benchmarks compare paired dirty and clean flight or beer CSV files using fixed confirmed types:
 
 ```powershell
 python benchmark_flights.py
 python benchmark_beers.py
 ```
 
-Missing and type benchmarks use check-specific ground truth. The category and IQR benchmarks still compare warnings against all changed cells, so their precision and recall are not direct measures of whether those warnings are useful.
+Precision is true positives divided by predicted positives, recall is true positives divided by actual positives, and F1 is the harmonic mean of precision and recall. Missing and type checks use check-specific ground truth. Category and IQR checks currently compare their warnings against every changed cell, so their benchmark scores are not direct measures of whether those warnings are useful.
+
+| Dataset | Missing P / R / F1 | Type P / R / F1 | Category P / R / F1 | IQR P / R / F1 | Combined P / R / F1 |
+|---|---|---|---|---|---|
+| Flights | 1.0000 / 1.0000 / 1.0000 | 1.0000 / 1.0000 / 1.0000 | 0.0000 / 0.0000 / 0.0000 | 0.0000 / 0.0000 / 0.0000 | 0.7171 / 0.5610 / 0.6295 |
+| Beers | 0.1058 / 1.0000 / 0.1914 | 0.9994 / 1.0000 / 0.9997 | 0.0024 / 0.0006 / 0.0010 | 0.0000 / 0.0000 / 0.0000 | 0.6245 / 0.9619 / 0.7573 |
 
 ## Current limits
 
