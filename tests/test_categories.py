@@ -54,6 +54,14 @@ class RareCategoryTest(unittest.TestCase):
         self.assertEqual(result["classification"], "no_nonmissing_values")
         self.assertEqual(result["metrics"]["values_tested"], 0)
 
+    def test_category_matching_normalizes_case_and_whitespace(self):
+        df = pd.DataFrame({"group": [" Alpha "] * 99 + ["ALPHA"]})
+
+        result = detect_category_issues(df, {"group": "string"})[0]
+
+        self.assertEqual(result["classification"], "no_rare_categories")
+        self.assertEqual(result["metrics"]["unique_count"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

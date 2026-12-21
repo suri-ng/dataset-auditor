@@ -21,6 +21,16 @@ class PdfExportTest(unittest.TestCase):
         self.assertIn(b"%%EOF", pdf[-32:])
         self.assertGreater(len(pdf), 1000)
 
+    def test_pdf_export_handles_report_with_no_numeric_columns(self):
+        df = pd.DataFrame({"label": ["a", "b"]})
+        report = run_auditor(df, {"label": "string"})
+
+        pdf = to_export_pdf(report)
+
+        self.assertTrue(pdf.startswith(b"%PDF-"))
+        self.assertIn(b"%%EOF", pdf[-32:])
+        self.assertGreater(len(pdf), 1000)
+
 
 if __name__ == "__main__":
     unittest.main()
