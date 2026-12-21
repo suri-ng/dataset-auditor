@@ -3,7 +3,7 @@ from datetime import date, datetime
 import numpy as np
 import pandas as pd
 
-from auditor.profiler import _missing_series_mask
+from auditor.profiler import _missing_series_mask, validate_dataframe_columns
 from auditor.results import check_result, findings_for_mask
 
 SUPPORTED_TYPES = {"string", "integer", "float", "boolean", "date"}
@@ -81,10 +81,8 @@ def validate_expected_type(series, expected_type):
         },
     )
 
-def type_inference(series, STRONG_THRESHOLD=90, MIN_THRESHOLD=60):
-    """
-    Suggest a data type this column most likely represents
-    """
+def type_inference(series, strong_threshold=90, min_threshold=60):
+    """Suggest the most likely data type for a column during review."""
     non_missing_series = series[~_missing_series_mask(series)]
     values_tested = len(non_missing_series)
 
@@ -108,7 +106,7 @@ def type_inference(series, STRONG_THRESHOLD=90, MIN_THRESHOLD=60):
     # infer from column's name
     text_values = (non_missing_series.astype("string").str.strip())
 
-    column_name = series.name.lower()
+    column_name = str(series.name).lower()
     name_parts = set(column_name.replace("-", "_").split("_"))
 
     boolean_name_hints = {"is", "has", "can", "active", "approved", "enabled", "flag"}
@@ -148,7 +146,7 @@ def type_inference(series, STRONG_THRESHOLD=90, MIN_THRESHOLD=60):
     # 1. boolean
     bool_result=validate_expected_type(series, "boolean")
     bool_compatibility=round(100-(bool_result["metrics"]["finding_percentage"]),2)
-    if bool_compatibility >= MIN_THRESHOLD:
+    if bool_compatibility >= min_threshold:
         candidates.append({
             "type": "boolean",
             "confidence": bool_compatibility,
@@ -163,7 +161,7 @@ def type_inference(series, STRONG_THRESHOLD=90, MIN_THRESHOLD=60):
     integer_result = validate_expected_type(series, "integer")
     integer_compatibility=round(100-(integer_result["metrics"]["finding_percentage"]),2)
 
-    if numeric_compatibility >= MIN_THRESHOLD:
+    if numeric_compatibility >= min_threshold:
         if integer_compatibility == numeric_compatibility:
             candidates.append({
                 "type": "integer",
@@ -186,10 +184,10 @@ def type_inference(series, STRONG_THRESHOLD=90, MIN_THRESHOLD=60):
 
     has_date_shape = text_values.str.match(date_pattern, na=False)
     date_shape_percentage = round(has_date_shape.mean() * 100,2)
-    supporting_evidence_date = has_date_hints or (date_shape_percentage >= MIN_THRESHOLD) #evidence 1
+    supporting_evidence_date = has_date_hints or (date_shape_percentage >= min_threshold)
     if has_date_hints:
         evidence.append("the column name appears date-related")
-    if date_shape_percentage >= MIN_THRESHOLD:
+    if date_shape_percentage >= min_threshold:
         evidence.append("values have a date-like structure")
 
     if supporting_evidence_date:
@@ -201,7 +199,7 @@ def type_inference(series, STRONG_THRESHOLD=90, MIN_THRESHOLD=60):
         else:
             evidence_message = "Values can be parsed as valid dates."
 
-        if date_compatibility >= MIN_THRESHOLD:
+        if date_compatibility >= min_threshold:
             candidates.append({
                     "type": "date",
                     "confidence": date_compatibility,
@@ -326,11 +324,13 @@ def type_inference(series, STRONG_THRESHOLD=90, MIN_THRESHOLD=60):
 
 def suggest_types(df):
     """Suggest types for review, without validating the dataset."""
+    validate_dataframe_columns(df)
     return [type_inference(df[column]) for column in df.columns]
 
 
 def detect_type_issues(df, confirmed_types):
     """Validate every column against a type confirmed before the audit."""
+    validate_dataframe_columns(df)
     if not isinstance(confirmed_types, dict):
         raise ValueError("Confirmed types must be a column-to-type dictionary.")
 

@@ -18,6 +18,14 @@ class ConfirmedTypesTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsupported choices"):
             run_auditor(df, {"amount": "numeric", "label": "string"})
 
+    def test_preview_and_audit_reject_duplicate_column_names(self):
+        df = pd.DataFrame([[1, 2]], columns=["value", "value"])
+
+        with self.assertRaisesRegex(ValueError, "Duplicate column names"):
+            prepare_audit(df)
+        with self.assertRaisesRegex(ValueError, "Duplicate column names"):
+            run_auditor(df, {"value": "integer"})
+
     def test_confirmation_controls_validation_and_iqr(self):
         df = pd.DataFrame({"amount": ["10", "10", "10", "100", "bad"]})
 

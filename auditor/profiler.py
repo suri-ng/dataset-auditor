@@ -6,6 +6,14 @@ from auditor.results import check_result, findings_for_mask
 MISSING_MARKERS = {"nan", "none", "null", "n/a", "empty"}
 
 
+def validate_dataframe_columns(df):
+    """Reject duplicate column names that cannot be addressed unambiguously."""
+    duplicate_columns = df.columns[df.columns.duplicated()].unique().tolist()
+    if duplicate_columns:
+        names = ", ".join(repr(column) for column in duplicate_columns)
+        raise ValueError(f"Duplicate column names are not supported: {names}")
+
+
 def _missing_series_mask(series):
     """Return values that are null or use a common text missing marker."""
     normalized = series.astype("string").str.strip().str.casefold()
@@ -19,6 +27,7 @@ def _missing_mask(df):
 
 def profile_dataset(df):
     """Create a basic profile of a pandas DataFrame."""
+    validate_dataframe_columns(df)
     missing = _missing_mask(df)
     column_profile = pd.DataFrame({
         "column": df.columns,

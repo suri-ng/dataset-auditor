@@ -88,6 +88,20 @@ class TypeValidationTest(unittest.TestCase):
         self.assertEqual(suggestions["is_active"]["suggested_type"], "boolean")
         self.assertEqual(suggestions["event_date"]["suggested_type"], "date")
 
+    def test_numeric_column_names_are_supported(self):
+        df = pd.DataFrame({1: ["1", "2"]})
+
+        suggestion = suggest_types(df)[0]
+
+        self.assertEqual(suggestion["column"], 1)
+        self.assertEqual(suggestion["suggested_type"], "integer")
+
+    def test_duplicate_column_names_are_rejected(self):
+        df = pd.DataFrame([[1, 2]], columns=["value", "value"])
+
+        with self.assertRaisesRegex(ValueError, "Duplicate column names"):
+            suggest_types(df)
+
 
 if __name__ == "__main__":
     unittest.main()
