@@ -1,0 +1,13 @@
+order_id,customer,amount,active,order_date
+1001,Acme Corp,125.50,true,2026-10-03
+1002,Northstar,89.25,false,2026-10-04
+1003,Acme Corp,112.00,yes,2026-10-05
+1004,Northstar,95.75,true,2026-10-06
+1005,Acme Corp,120.50,false,2026-10-07
+1006,Northstar,88.00,true,2026-10-08
+1007,Acme Corp,not available,true,2026-10-09
+1008,Delta Labs,,false,2026-10-10
+1009,Delta Labs,310.00,maybe,2026-10-11
+1010,Acme Corp,120.50,false,2026-10-07
+1011,Northstar,92.25,true,2026-10-12
+1012,,98.50,true,2026-10-13

@@ -1,0 +1,570 @@
+{
+  "dataset_summary": {
+    "number_of_rows": 12,
+    "number_of_columns": 5,
+    "duplicate_rows": 0
+  },
+  "column_profile": [
+    {
+      "column": "order_id",
+      "data_type": "int64",
+      "non_missing_count": 12,
+      "missing_count": 0,
+      "unique_count": 12,
+      "confirmed_type": "integer"
+    },
+    {
+      "column": "customer",
+      "data_type": "str",
+      "non_missing_count": 11,
+      "missing_count": 1,
+      "unique_count": 3,
+      "confirmed_type": "string"
+    },
+    {
+      "column": "amount",
+      "data_type": "str",
+      "non_missing_count": 11,
+      "missing_count": 1,
+      "unique_count": 10,
+      "confirmed_type": "float"
+    },
+    {
+      "column": "active",
+      "data_type": "str",
+      "non_missing_count": 12,
+      "missing_count": 0,
+      "unique_count": 4,
+      "confirmed_type": "boolean"
+    },
+    {
+      "column": "order_date",
+      "data_type": "str",
+      "non_missing_count": 12,
+      "missing_count": 0,
+      "unique_count": 11,
+      "confirmed_type": "date"
+    }
+  ],
+  "numeric_summary": [
+    {
+      "statistic": "count",
+      "values": {
+        "order_id": 12.0,
+        "amount": 10.0
+      }
+    },
+    {
+      "statistic": "mean",
+      "values": {
+        "order_id": 1006.5,
+        "amount": 125.22
+      }
+    },
+    {
+      "statistic": "std",
+      "values": {
+        "order_id": 3.61,
+        "amount": 66.43
+      }
+    },
+    {
+      "statistic": "min",
+      "values": {
+        "order_id": 1001.0,
+        "amount": 88.0
+      }
+    },
+    {
+      "statistic": "q1",
+      "values": {
+        "order_id": 1003.75,
+        "amount": 93.12
+      }
+    },
+    {
+      "statistic": "median_q2",
+      "values": {
+        "order_id": 1006.5,
+        "amount": 105.25
+      }
+    },
+    {
+      "statistic": "q3",
+      "values": {
+        "order_id": 1009.25,
+        "amount": 120.5
+      }
+    },
+    {
+      "statistic": "max",
+      "values": {
+        "order_id": 1012.0,
+        "amount": 310.0
+      }
+    }
+  ],
+  "confirmed_types": {
+    "order_id": "integer",
+    "customer": "string",
+    "amount": "float",
+    "active": "boolean",
+    "order_date": "date"
+  },
+  "missing_totals": {
+    "total": 2,
+    "by_column": {
+      "order_id": 0,
+      "customer": 1,
+      "amount": 1,
+      "active": 0,
+      "order_date": 0
+    }
+  },
+  "finding_totals": {
+    "total": 5,
+    "by_severity": {
+      "error": 2,
+      "warning": 3
+    },
+    "by_check": {
+      "type": 2,
+      "missing": 2,
+      "duplicates": 0,
+      "category": 0,
+      "iqr": 1
+    }
+  },
+  "checks": {
+    "type": [
+      {
+        "check": "type",
+        "column": "order_id",
+        "status": "complete",
+        "classification": "all_values_valid",
+        "reason": "All nonmissing values are compatible with the confirmed type.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 12,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "current_pandas_type": "int64",
+          "expected_type": "integer"
+        },
+        "findings": []
+      },
+      {
+        "check": "type",
+        "column": "customer",
+        "status": "complete",
+        "classification": "all_values_valid",
+        "reason": "All nonmissing values are compatible with the confirmed type.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 11,
+          "values_tested": 11,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "current_pandas_type": "str",
+          "expected_type": "string"
+        },
+        "findings": []
+      },
+      {
+        "check": "type",
+        "column": "amount",
+        "status": "complete",
+        "classification": "invalid_values_detected",
+        "reason": "Some nonmissing values are incompatible with the confirmed type.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 11,
+          "values_tested": 11,
+          "finding_count": 1,
+          "finding_percentage": 9.09,
+          "current_pandas_type": "str",
+          "expected_type": "float"
+        },
+        "findings": [
+          {
+            "check": "type",
+            "column": "amount",
+            "row_position": 6,
+            "row_index": 6,
+            "value": "not available",
+            "severity": "error",
+            "message": "Value is incompatible with confirmed type float."
+          }
+        ]
+      },
+      {
+        "check": "type",
+        "column": "active",
+        "status": "complete",
+        "classification": "invalid_values_detected",
+        "reason": "Some nonmissing values are incompatible with the confirmed type.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 12,
+          "finding_count": 1,
+          "finding_percentage": 8.33,
+          "current_pandas_type": "str",
+          "expected_type": "boolean"
+        },
+        "findings": [
+          {
+            "check": "type",
+            "column": "active",
+            "row_position": 8,
+            "row_index": 8,
+            "value": "maybe",
+            "severity": "error",
+            "message": "Value is incompatible with confirmed type boolean."
+          }
+        ]
+      },
+      {
+        "check": "type",
+        "column": "order_date",
+        "status": "complete",
+        "classification": "all_values_valid",
+        "reason": "All nonmissing values are compatible with the confirmed type.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 12,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "current_pandas_type": "str",
+          "expected_type": "date"
+        },
+        "findings": []
+      }
+    ],
+    "missing": [
+      {
+        "check": "missing",
+        "column": "order_id",
+        "status": "complete",
+        "classification": "no_missing_values",
+        "reason": "No missing values were found.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 12,
+          "finding_count": 0,
+          "finding_percentage": 0.0
+        },
+        "findings": []
+      },
+      {
+        "check": "missing",
+        "column": "customer",
+        "status": "complete",
+        "classification": "missing_values_detected",
+        "reason": "Some values are missing.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 11,
+          "values_tested": 12,
+          "finding_count": 1,
+          "finding_percentage": 8.33
+        },
+        "findings": [
+          {
+            "check": "missing",
+            "column": "customer",
+            "row_position": 11,
+            "row_index": 11,
+            "value": null,
+            "severity": "warning",
+            "message": "Value is missing or matches a configured missing marker."
+          }
+        ]
+      },
+      {
+        "check": "missing",
+        "column": "amount",
+        "status": "complete",
+        "classification": "missing_values_detected",
+        "reason": "Some values are missing.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 11,
+          "values_tested": 12,
+          "finding_count": 1,
+          "finding_percentage": 8.33
+        },
+        "findings": [
+          {
+            "check": "missing",
+            "column": "amount",
+            "row_position": 7,
+            "row_index": 7,
+            "value": null,
+            "severity": "warning",
+            "message": "Value is missing or matches a configured missing marker."
+          }
+        ]
+      },
+      {
+        "check": "missing",
+        "column": "active",
+        "status": "complete",
+        "classification": "no_missing_values",
+        "reason": "No missing values were found.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 12,
+          "finding_count": 0,
+          "finding_percentage": 0.0
+        },
+        "findings": []
+      },
+      {
+        "check": "missing",
+        "column": "order_date",
+        "status": "complete",
+        "classification": "no_missing_values",
+        "reason": "No missing values were found.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 12,
+          "finding_count": 0,
+          "finding_percentage": 0.0
+        },
+        "findings": []
+      }
+    ],
+    "duplicates": [
+      {
+        "check": "duplicates",
+        "column": null,
+        "status": "complete",
+        "classification": "no_duplicate_rows",
+        "reason": "No duplicate rows were found.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 12,
+          "finding_count": 0,
+          "finding_percentage": 0.0
+        },
+        "findings": []
+      }
+    ],
+    "category": [
+      {
+        "check": "category",
+        "column": "order_id",
+        "status": "skipped",
+        "classification": "not_string",
+        "reason": "Rare-category detection applies to confirmed string columns.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 0,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "unique_count": null,
+          "cardinality_ratio": null,
+          "cardinality_threshold": 0.05,
+          "rare_threshold": 0.01
+        },
+        "findings": []
+      },
+      {
+        "check": "category",
+        "column": "customer",
+        "status": "skipped",
+        "classification": "high_cardinality",
+        "reason": "Rare-category detection was skipped because the column has many distinct values.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 11,
+          "values_tested": 11,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "unique_count": 3,
+          "cardinality_ratio": 0.2727,
+          "cardinality_threshold": 0.05,
+          "rare_threshold": 0.01
+        },
+        "findings": []
+      },
+      {
+        "check": "category",
+        "column": "amount",
+        "status": "skipped",
+        "classification": "not_string",
+        "reason": "Rare-category detection applies to confirmed string columns.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 11,
+          "values_tested": 0,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "unique_count": null,
+          "cardinality_ratio": null,
+          "cardinality_threshold": 0.05,
+          "rare_threshold": 0.01
+        },
+        "findings": []
+      },
+      {
+        "check": "category",
+        "column": "active",
+        "status": "skipped",
+        "classification": "not_string",
+        "reason": "Rare-category detection applies to confirmed string columns.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 0,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "unique_count": null,
+          "cardinality_ratio": null,
+          "cardinality_threshold": 0.05,
+          "rare_threshold": 0.01
+        },
+        "findings": []
+      },
+      {
+        "check": "category",
+        "column": "order_date",
+        "status": "skipped",
+        "classification": "not_string",
+        "reason": "Rare-category detection applies to confirmed string columns.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 0,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "unique_count": null,
+          "cardinality_ratio": null,
+          "cardinality_threshold": 0.05,
+          "rare_threshold": 0.01
+        },
+        "findings": []
+      }
+    ],
+    "iqr": [
+      {
+        "check": "iqr",
+        "column": "order_id",
+        "status": "complete",
+        "classification": "no_outliers_detected",
+        "reason": "No values fall outside the IQR bounds.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 12,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "q1": 1003.75,
+          "q3": 1009.25,
+          "iqr": 5.5,
+          "lower_bound": 995.5,
+          "upper_bound": 1017.5
+        },
+        "findings": []
+      },
+      {
+        "check": "iqr",
+        "column": "customer",
+        "status": "skipped",
+        "classification": "not_numeric",
+        "reason": "IQR detection applies to confirmed integer and float columns.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 11,
+          "values_tested": 0,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "lower_bound": null,
+          "upper_bound": null
+        },
+        "findings": []
+      },
+      {
+        "check": "iqr",
+        "column": "amount",
+        "status": "complete",
+        "classification": "outliers_detected",
+        "reason": "Values fall outside the IQR bounds.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 11,
+          "values_tested": 10,
+          "finding_count": 1,
+          "finding_percentage": 10.0,
+          "q1": 93.125,
+          "q3": 120.5,
+          "iqr": 27.375,
+          "lower_bound": 52.0625,
+          "upper_bound": 161.5625
+        },
+        "findings": [
+          {
+            "check": "iqr",
+            "column": "amount",
+            "row_position": 8,
+            "row_index": 8,
+            "value": "310.00",
+            "severity": "warning",
+            "message": "Value falls outside the IQR bounds."
+          }
+        ]
+      },
+      {
+        "check": "iqr",
+        "column": "active",
+        "status": "skipped",
+        "classification": "not_numeric",
+        "reason": "IQR detection applies to confirmed integer and float columns.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 0,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "lower_bound": null,
+          "upper_bound": null
+        },
+        "findings": []
+      },
+      {
+        "check": "iqr",
+        "column": "order_date",
+        "status": "skipped",
+        "classification": "not_numeric",
+        "reason": "IQR detection applies to confirmed integer and float columns.",
+        "metrics": {
+          "values_total": 12,
+          "values_present": 12,
+          "values_tested": 0,
+          "finding_count": 0,
+          "finding_percentage": 0.0,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "lower_bound": null,
+          "upper_bound": null
+        },
+        "findings": []
+      }
+    ]
+  }
+}
