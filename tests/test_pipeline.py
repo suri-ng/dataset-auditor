@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from auditor.data_type import detect_type_issues, suggest_types
-from auditor.export import to_export_json
+from auditor.export import to_export_dict, to_export_json
 from auditor.pipeline import prepare_audit, run_auditor
 
 
@@ -25,6 +25,17 @@ class ConfirmedTypesTest(unittest.TestCase):
             prepare_audit(df)
         with self.assertRaisesRegex(ValueError, "Duplicate column names"):
             run_auditor(df, {"value": "integer"})
+
+    def test_empty_dataframe_has_a_valid_zero_column_report(self):
+        df = pd.DataFrame()
+
+        preview = prepare_audit(df)
+        report = run_auditor(df, {})
+
+        self.assertEqual(preview["dataset_summary"]["number_of_columns"], 0)
+        self.assertEqual(report["missing_totals"]["total"], 0)
+        self.assertEqual(report["numeric_summary"].empty, True)
+        self.assertEqual(report["finding_totals"]["total"], 0)
 
     def test_confirmation_controls_validation_and_iqr(self):
         df = pd.DataFrame({"amount": ["10", "10", "10", "100", "bad"]})
@@ -192,6 +203,13 @@ class ConfirmedTypesTest(unittest.TestCase):
         self.assertIsNone(invalid["value"])
         self.assertEqual(invalid["row_index"], "2024-02-01T00:00:00")
         self.assertEqual(exported["checks"]["type"][0]["metrics"]["finding_count"], 1)
+
+    def test_json_export_rejects_an_unsupported_value_type(self):
+        report = run_auditor(pd.DataFrame({"value": [1]}), {"value": "integer"})
+        report["dataset_summary"]["unsupported"] = object()
+
+        with self.assertRaisesRegex(TypeError, "Cannot export value"):
+            to_export_dict(report)
 
 
 if __name__ == "__main__":

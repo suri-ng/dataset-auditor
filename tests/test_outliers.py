@@ -47,6 +47,18 @@ class IqrOutlierTest(unittest.TestCase):
         self.assertEqual(result["classification"], "no_outliers_detected")
         self.assertEqual(result["findings"], [])
 
+    def test_constant_numeric_column_has_zero_width_bounds(self):
+        result = detect_outliers_iqr(
+            pd.DataFrame({"value": [10, 10, 10, 10]}), {"value": "integer"}
+        )[0]
+
+        self.assertEqual(result["classification"], "no_outliers_detected")
+        self.assertEqual(result["metrics"]["q1"], 10)
+        self.assertEqual(result["metrics"]["q3"], 10)
+        self.assertEqual(result["metrics"]["iqr"], 0)
+        self.assertEqual(result["metrics"]["lower_bound"], 10)
+        self.assertEqual(result["metrics"]["upper_bound"], 10)
+
 
 if __name__ == "__main__":
     unittest.main()
