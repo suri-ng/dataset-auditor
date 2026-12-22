@@ -128,11 +128,6 @@ st.dataframe(_plain_profile(profile), hide_index=True)
 
 if "report" not in st.session_state:
     st.subheader("Suggested data types")
-    for suggestion in preview["type_suggestions"]:
-        st.write(
-            f"**{suggestion['column']}**: {_plain_type(suggestion['suggested_type'])}"
-        )
-        st.caption(_plain_reason(suggestion["reason"]))
 
     type_options = [
         "Choose a data type",
@@ -150,14 +145,31 @@ if "report" not in st.session_state:
             starting_position = (
                 type_options.index(suggested) if suggested in SUPPORTED_TYPES else 0
             )
-            confirmed_types[column] = st.selectbox(
-                f"Data type for {column}",
-                options=type_options,
-                format_func=lambda option: "Choose a data type" if option == "Choose a type" or option == "Choose a data type" else _plain_type(option),
-                index=starting_position,
-                key=f"type_{source_digest}_{column}",
+
+            left, middle, right = st.columns([1.15, 2.5, 1.35])
+            with left:
+                st.markdown(f"**{column}**")
+                st.caption(f"Suggested: {_plain_type(suggested)}")
+            with middle:
+                st.write(_plain_reason(suggestion["reason"]))
+            with right:
+                confirmed_types[column] = st.selectbox(
+                    "Data type",
+                    options=type_options,
+                    format_func=lambda option: "Choose a data type" if option == "Choose a type" or option == "Choose a data type" else _plain_type(option),
+                    index=starting_position,
+                    key=f"type_{source_digest}_{column}",
+                    label_visibility="collapsed",
+                )
+
+        st.markdown("<div style='height: 0.25rem'></div>", unsafe_allow_html=True)
+        left_space, submit_area, right_space = st.columns([1, 1.25, 1])
+        with submit_area:
+            submitted = st.form_submit_button(
+                "Confirm types and run audit",
+                use_container_width=True,
+                type="primary",
             )
-        submitted = st.form_submit_button("Confirm types and run audit")
 
     if submitted:
         unresolved = [
