@@ -2,7 +2,7 @@
 
 Data Auditor helps people understand a CSV dataset before they use it in an analysis or machine learning project. It shows the data clearly, suggests column data types, and runs fast quality checks without changing the original file.
 
-**Live app:** [dataset-quality-auditor.onrender.com](https://dataset-quality-auditor.onrender.com)
+**Live app:** [dataset-auditor.onrender.com](https://data-auditor.onrender.com)
 
 ## Problem statement
 
@@ -26,7 +26,7 @@ The project checks values that do not fit their data type, missing data, duplica
 
 ## Live demo and screenshots
 
-Try the deployed app: [dataset-quality-auditor.onrender.com](https://dataset-quality-auditor.onrender.com)
+Try the deployed app: [dataset-auditor.onrender.com](https://data-auditor.onrender.com)
 
 A small demonstration dataset and matching reports are included in [`examples`](examples):
 
