@@ -19,12 +19,20 @@ CHECK_LABELS = {
     "missing": "Missing values",
     "duplicates": "Duplicate rows",
     "category": "Unusually rare text values",
-    "iqr": "Interquartile range",
+    "iqr": "Outliers",
 }
 
 STATUS_LABELS = {
     "complete": "Finished",
     "skipped": "Not checked",
+}
+
+CHECK_DESCRIPTIONS = {
+    "type": "Checks whether each nonmissing value fits the data type selected for its column. Expected: all values fit, or one or more values that do not fit are listed.",
+    "missing": "Checks for empty values and common missing-value markers such as 'n/a', 'none', 'null', and 'empty'. Expected: no missing values, or each missing cell is listed.",
+    "duplicates": "Checks the dataset for rows that repeat an earlier row. Expected: no duplicate rows, or each repeated row after the first copy is listed.",
+    "category": "Checks confirmed text columns for values that appear less often than 1% in a low-cardinality column. Expected: no unusually rare text values, or each matching row is listed for review.",
+    "iqr": "Checks confirmed whole-number and decimal-number columns for values outside the usual Interquartile range. Expected: no unusual values, or possible outliers are listed for review.",
 }
 
 CLASSIFICATION_LABELS = {
@@ -213,6 +221,7 @@ else:
         options=list(report["checks"]),
         format_func=lambda check_name: CHECK_LABELS.get(check_name, check_name),
     )
+    st.caption(CHECK_DESCRIPTIONS.get(check_name, "Review the results for this check."))
 
     check_rows = []
     for result in report["checks"][check_name]:
@@ -225,15 +234,21 @@ else:
         })
     st.dataframe(pd.DataFrame(check_rows), hide_index=True)
 
-    st.download_button(
-        label="Download audit report",
-        data=to_export_json(report),
-        file_name="audit_report.json",
-        mime="application/json",
-    )
-    st.download_button(
-        label="Download PDF summary",
-        data=to_export_pdf(report),
-        file_name="audit_report.pdf",
-        mime="application/pdf",
-    )
+    st.subheader("Download the report")
+    json_column, pdf_column = st.columns(2)
+    with json_column:
+        st.download_button(
+            label="Download JSON report",
+            data=to_export_json(report),
+            file_name="audit_report.json",
+            mime="application/json",
+            use_container_width=True,
+        )
+    with pdf_column:
+        st.download_button(
+            label="Download PDF report",
+            data=to_export_pdf(report),
+            file_name="audit_report.pdf",
+            mime="application/pdf",
+            use_container_width=True,
+        )
