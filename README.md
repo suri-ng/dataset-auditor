@@ -1,6 +1,6 @@
-# Data Auditor
+# Dataset Auditor
 
-Data Auditor helps people understand a CSV dataset before they use it in an analysis or machine learning project. It shows the data clearly, suggests column data types, and runs fast quality checks without changing the original file.
+Dataset Auditor helps people understand a CSV dataset before they use it in an analysis or machine learning project. It shows the data clearly, suggests column data types, and runs fast quality checks without changing the original file.
 
 **Live app:** [dataset-auditor.onrender.com](https://data-auditor.onrender.com)
 
@@ -10,17 +10,14 @@ A person preparing data for a school project, work analysis, or model often star
 
 ## Solution
 
-Finding those issues by hand is slow and easy to miss. Data Auditor gives the person a simple first review before deeper analysis begins.
+Finding those issues by hand is slow and easy to miss. Dataset Auditor gives the person a simple first review before deeper analysis begins.
 
-It provides a clear two-step workflow:
+It provides a clear workflow:
 
 1. Upload or provide a CSV.
-
--> Review the dataset summary and suggested column data types.
-
-2. Confirm or correct every type.
-
--> Run the audit and review the issues.
+2. Review the dataset summary and suggested column data types.
+3. Confirm or correct every type.
+4. Run the audit and review the issues.
 
 The project checks values that do not fit their data type, missing data, duplicate rows, unusually rare values, and Interquartile range outliers. Results can be read on screen or downloaded as JSON or PDF.
 
@@ -36,26 +33,26 @@ A small demonstration dataset and matching reports are included in [`examples`](
 
 Desktop preview:
 
-![Data Auditor dataset preview](examples/screenshots/demo_preview.png)
+![Dataset Auditor dataset preview](examples/screenshots/demo_preview.png)
 
 Desktop results (Dashboard):
 
-![Data Auditor audit dashboard](examples/screenshots/demo_dashboard_result.png)
+![Dataset Auditor audit dashboard](examples/screenshots/demo_dashboard_result.png)
 
 Desktop results (Numeric and Issues summary):
 
-![Data Auditor audit summary](examples/screenshots/demo_summary_result.png)
+![Dataset Auditor audit summary](examples/screenshots/demo_summary_result.png)
 
 Desktop results (An example check - Data type check):
 
-![Data Auditor audit data type](examples/screenshots/demo_example_check.png)
+![Dataset Auditor audit data type](examples/screenshots/demo_example_check.png)
 
 
 ## Key features
 
 - Dataset preview and per-column report
 - Suggested data types for user review
-- Check validity for data type, missing values, duplicate rows, unusually rare values, and Interquartile range outliers
+- Check data type, missing values, duplicate rows, unusually rare values, and outliers
 - Numeric summary for confirmed number columns
 - JSON reports for structured review and PDF reports for sharing
 - Streamlit interface and command-line interface
@@ -93,11 +90,11 @@ See [AUDIT_RETURN_SCHEMA.md](AUDIT_RETURN_SCHEMA.md) for the complete report for
 
 ## Technical design decisions
 
-**The person confirms data types.** Automatic suggestions are helpful, but some data are confusing to be classified. User confirms data types would help the auditor control validation and number/text checks.
+**The person confirms data types.** Automatic suggestions are helpful, but they are not always certain. The person’s confirmation controls the audit.
 
-**Results keep original values.** JSON issues include source values and stable row positions, making it possible to inspect the original CSV record.
+**Results keep original values.** JSON findings include source values and stable row positions, making it possible to inspect the original CSV record.
 
-**Warnings are different from errors.** Values that do not fit their data type are errors. Unusually rare text values and Interquartile range outliers are warnings because they may be valid but unusual values.
+**Warnings and errors mean different things.** Values that do not fit their data type are errors. Unusually rare text values and Interquartile range outliers are warnings because they may be valid but unusual values.
 
 **Missing values use a small shared convention.** Nulls, blank text, and common markers such as `n/a`, `none`, `null`, and `empty` are treated consistently.
 
@@ -166,7 +163,7 @@ The confirmed data type mapping must include every column. The preparation resul
 
 ## Benchmark results
 
-The bundled benchmarks compare paired dirty and clean flight or beer CSV files using fixed confirmed data types. The dirty-and-clean dataset benchmark pattern comes from [Raha](https://github.com/BigDaMa/raha), a research project for configuration-free data error detection and correction. Raha provides sample datasets and benchmark code for comparing detected or corrected errors with known clean values.
+The bundled benchmarks compare paired dirty and clean CSV files for Flights, Beers, Hospital, Rayyan, and Tax, using fixed confirmed data types. The dirty-and-clean dataset benchmark pattern comes from [Raha](https://github.com/BigDaMa/raha), a research project for configuration-free data error detection and correction. Raha provides sample datasets and benchmark code for comparing detected or corrected errors with known clean values.
 
 ```powershell
 python benchmark_flights.py
@@ -185,7 +182,7 @@ Precision is the share of predicted issues that are correct. Recall is the share
 | Tax | 0.0000 / 0.0000 / 0.0000 | 1.0000 / 1.0000 / 1.0000 | 0.0029 / 0.0087 / 0.0044 | 0.2056 / 0.1124 / 0.1453 | 0.0350 / 0.1241 / 0.0546 |
 | **Overall** | 0.3296 / 1.0000 / 0.4958 | 0.8288 / 1.0000 / 0.9064 | 0.0032 / 0.0088 / 0.0047 | 0.2063 / 0.1041 / 0.1383 | 0.0471 / 0.1570 / 0.0724 |
 
-**Overall interpretation:** Missing-value and data type checks perform strongly across the five pairs, especially data types with 1.000 recall and a 0.9064 overall F1. The missing-value result should be read with care because the Beers, Hospital, Rayyan, and Tax fixtures produce some text-missing predictions not found in the check-specific ground truth.
+**Overall interpretation:** Missing-value and data type checks perform strongly across the five pairs, especially data type checks reached 1.000 recall across the overall results, and a 0.9064 overall F1. The missing-value result should be read with care because some datasets produced missing-value predictions that were not part of the check-specific ground truth.
 
 The notable dataset-specific results are that Flights and Tax both reach perfect data-type performance, Beers has perfect missing-value recall, and Hospital has perfect precision for Interquartile range warnings despite low recall. Rayyan has broad missing-value overprediction and no detected data-type or warning true positives. The unusually rare text and Interquartile range warning checks have low or zero recall in several datasets.
 
@@ -206,9 +203,9 @@ The pinned setup was also tested in a fresh Python 3.11 environment, and the Doc
 ## Known limitations
 
 - Data type validation checks formatting and compatibility, not whether a factually correct-looking value is true in the real world.
-- Unusually rare text values and Interquartile range outliers are prompts for review, not proof that a value is wrong.
+- Unusually rare values and outliers are prompts for review, not proof that a value is wrong.
 - The app does not create a standardized, cleaned CSV file.
 - A date written only as numbers, such as `20260101`, is rejected. A date with separators, such as `2026-01-01`, is safer.
 - The public app has no login or access controls. Uploaded CSV data is processed in memory, but sensitive files should not be used unless appropriate controls are added.
-- The report in Python contains pandas objects and original source values. Use the JSON export for a portable report.
+- The report in Python contains Python/pandas data structures and original source values. Use the JSON export for a portable report.
 - The app is hosted on a free instance that may pause while inactive, so the first visit after inactivity can take longer.
