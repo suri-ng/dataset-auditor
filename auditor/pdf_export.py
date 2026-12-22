@@ -104,19 +104,19 @@ def to_export_pdf(report):
             [available_width / 7] * 7,
             styles,
         ),
-        Paragraph("Confirmed types and missing values", styles["Heading2"]),
+        Paragraph("Confirmed data types and missing values", styles["Heading2"]),
         _table(
-            ["Column", "Confirmed type", "Missing cells"],
-            [[column, selected_type, missing["by_column"][column]]
+            ["Column", "Data type", "Missing cells"],
+            [[column, {"string": "Text", "integer": "Whole number", "float": "Decimal number", "boolean": "True or false", "date": "Date"}.get(selected_type, selected_type), missing["by_column"][column]]
              for column, selected_type in report["confirmed_types"].items()],
             [available_width * 0.48, available_width * 0.27,
              available_width * 0.25],
             styles,
         ),
-        Paragraph("Findings by check", styles["Heading2"]),
+        Paragraph("Issues found by review", styles["Heading2"]),
         _table(
-            ["Check", "Finding count"],
-            [[check, count] for check, count in findings["by_check"].items()],
+            ["Review", "Issue count"],
+            [[{"type": "Data type", "missing": "Missing values", "duplicates": "Duplicate rows", "category": "Unusually rare text values", "iqr": "Interquartile range"}.get(check, check), count] for check, count in findings["by_check"].items()],
             [available_width * 0.65, available_width * 0.35],
             styles,
         ),
@@ -124,19 +124,19 @@ def to_export_pdf(report):
 
     numeric_summary = report["numeric_summary"]
     story.append(CondPageBreak(1.6 * inch))
-    story.append(Paragraph("Numeric statistics", styles["Heading2"]))
+    story.append(Paragraph("Numeric summary", styles["Heading2"]))
     if numeric_summary.empty:
         story.append(Paragraph(
-            "No columns were confirmed as integer or float.", styles["Normal"]
+            "No columns were confirmed as whole numbers or decimal numbers.", styles["Normal"]
         ))
     else:
         story.append(Paragraph(
-            "Computed from valid numeric values. Median is the second quartile (Q2).",
+            "Computed from confirmed numeric values. Median is the middle value (Q2).",
             styles["Normal"],
         ))
         statistic_labels = [
-            ("count", "Valid count"), ("mean", "Mean"),
-            ("std", "Std dev"), ("min", "Min"),
+            ("count", "Confirmed count"), ("mean", "Mean"),
+            ("std", "Spread of values"), ("min", "Min"),
             ("q1", "Q1 (25%)"), ("median_q2", "Median (Q2)"),
             ("q3", "Q3 (75%)"), ("max", "Max"),
         ]
@@ -156,7 +156,8 @@ def to_export_pdf(report):
 
     for check_name, results in report["checks"].items():
         story.append(CondPageBreak(1.0 * inch))
-        story.append(Paragraph(f"{escape(check_name.title())} checks", styles["Heading2"]))
+        check_label = {"type": "Data type", "missing": "Missing values", "duplicates": "Duplicate rows", "category": "Unusually rare text values", "iqr": "Interquartile range"}.get(check_name, check_name.title())
+        story.append(Paragraph(f"{escape(check_label)} review", styles["Heading2"]))
         story.append(_table(
             ["Column", "Status", "Classification", "Findings", "Reason"],
             [[result["column"] if result["column"] is not None else "Whole dataset",
