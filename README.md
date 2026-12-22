@@ -38,13 +38,18 @@ Desktop preview:
 
 ![Data Auditor dataset preview](examples/screenshots/demo_preview.png)
 
-Desktop results:
+Desktop results (Dashboard):
 
-![Data Auditor audit results](examples/screenshots/demo_results.png)
+![Data Auditor audit dashboard](examples/screenshots/demo_dashboard_result.png)
 
-Mobile results:
+Desktop results (Numeric and Issues summary):
 
-![Data Auditor mobile audit results](examples/screenshots/demo_results_mobile.png)
+![Data Auditor audit summary](examples/screenshots/demo_summary_result.png)
+
+Desktop results (An example check - Data type check):
+
+![Data Auditor audit data type](examples/screenshots/demo_example_check.png)
+
 
 ## Key features
 
