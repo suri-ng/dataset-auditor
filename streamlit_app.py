@@ -87,7 +87,7 @@ def _plain_profile(profile):
     )
     return display_profile
 
-st.title("Data Auditor")
+st.title("Dataset Auditor")
 st.write("Upload a CSV file for a data summary and run an audit")
 
 uploaded_file = st.file_uploader("Choose a CSV file", type="csv")
