@@ -50,12 +50,13 @@ def _plain_type(type_name):
 
 def _plain_reason(reason):
     replacements = {
-        "identifier-like": "likely an identifier",
-        "leading zero": "leading zeros",
-        "Boolean representations": "true or false values",
-        "decimal remainder": "decimal values",
-        "float is more appropriate than integer": "decimal number is more appropriate than whole number",
-        "date-like structure": "date-shaped values",
+        "The column's name looks identifier-like": "This column looks like it stores IDs or codes.",
+        "The column's name looks likely an identifier": "This column looks like it stores IDs or codes.",
+        "Some column's values have leading zero": "Some values start with zero, so text is safer.",
+        "No Boolean, numeric, or date candidate met the required confidence threshold.": "This column is best described as text.",
+        "Values accepted Boolean representations such as true/false, yes/no, or 1/0.": "The values are mostly yes/no or true/false.",
+        "Values can be converted to numbers. Some compatible values contain decimals, so float is more appropriate than integer.": "These values are numbers with decimal points.",
+        "the column name appears date-related and values have a date-like structure.": "This column contains date-shaped values.",
         "No nonmissing values": "No nonmissing values",
         "incompatible": "do not fit",
         "compatible": "fit",
